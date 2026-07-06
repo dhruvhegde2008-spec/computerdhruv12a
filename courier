@@ -1,0 +1,49 @@
+import pickle as p
+def create():
+    with open("couriers.dat","ab") as f:
+        n = int(input("Enter number of couriers: "))
+        for i in range(n):
+            cid=int(input("Enter Courier ID: "))
+            sname=input("Enter Sender's Name: ")
+            source=input("Enter Source: ")
+            destination=input("Enter Destination: ")
+            rec=[cid, sname, source, destination]
+            p.dump(rec, f)
+            print("Records added successfully.")
+def search():
+    d=input("Enter destination to search: ")
+    flag=False
+    try:
+        with open("couriers.dat","rb") as f:
+            while True:
+                rec=p.load(f)
+                if rec[3]==d:
+                    print(rec)
+                    flag=True
+    except EOFError:
+        if flag==False:
+            print("No matching records found.")
+def display():
+    count=0
+    try:
+        with open("couriers.dat","rb") as f:
+            while True:
+                rec=p.load(f)
+                print(rec)
+                count+=1
+    except EOFError:
+        print("no. of records =",count)
+
+while True:
+    print("1.Create\n2.search\n3.display\n4.exit")
+    ch = int(input("Enter choice: "))
+    if ch==1:
+        create()
+    elif ch==2:
+        search()
+    elif ch==3:
+        display()
+    elif ch==4:
+        break
+    else:
+        print("Invalid Choice")
